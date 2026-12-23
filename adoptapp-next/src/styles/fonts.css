@@ -1,0 +1,46 @@
+/* Fuentes de AdoptApp: Unbounded (marca/headings, auto-hospedada),
+   Helvetica Roman (cuerpo, auto-hospedada), Inter (un componente Figma, Google Fonts) */
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/Unbounded-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/Unbounded-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/Unbounded-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/Unbounded-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica Roman';
+  src: url('../assets/fonts/HelveticaNeueRoman.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+/* Títulos. Licencia "trial": comprar la licencia web antes de publicar. */
+@font-face {
+  font-family: 'Polysanstrial Median';
+  src: url('/font/polysanstrial-median.otf') format('opentype');
+  font-weight: 100 900;
+  font-display: swap;
+}
