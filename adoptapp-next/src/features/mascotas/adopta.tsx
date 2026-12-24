@@ -24,11 +24,12 @@ export function Adopta({ limite }: { limite?: number } = {}) {
       <div className={limite ? "mx-auto max-w-[1200px] py-8" : "max-w-[1728px] mx-auto px-4 sm:px-6 lg:px-[112px] py-8"}>
         <div>
           <div>
-        <p role="status" className="mb-4 font-body text-[14px] text-[#595959]">
+        {/* El conteo no se ve; solo lo anuncia el lector de pantalla al cambiar de pestaña. */}
+        <p role="status" className="sr-only">
           {filteredPets.length} {selectedSpecies === "perro" ? "perros" : "gatos"} en adopción
         </p>
         {/* Pets Grid */}
-        <div className={`grid grid-cols-2 gap-4 mb-12 sm:grid-cols-3 sm:gap-8 ${limite ? "" : "lg:grid-cols-6"}`}>
+        <div className="grid grid-cols-2 gap-4 mb-12 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
           {filteredPets.slice(0, limite).map((pet) => (
             <PetCard key={pet.id} pet={pet} />
           ))}

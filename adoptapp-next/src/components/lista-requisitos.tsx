@@ -13,7 +13,7 @@ const requisitos = [
   { title: "Compromiso de vacunar y esterilizar si es cachorro.", icono: VaccineIcon },
 ];
 
-// Los requisitos aparecen de a uno cuando la lista entra en pantalla.
+// Lista de requisitos, sin animación por ahora.
 export function ListaRequisitos() {
   return (
     <AnimatedList
@@ -28,9 +28,7 @@ export function ListaRequisitos() {
           <span className="min-w-0 flex-1 font-body text-[18px] leading-snug">{item.title}</span>
         </>
       )}
-      animation="pop"
-      stagger={0.35}
-      animateOnce
+      animation="none"
       selectOnHover={false}
       enableArrowNavigation={false}
       itemClassName="!cursor-default transition-colors hover:![background:#fdeef1] hover:![filter:none]"
@@ -39,7 +37,8 @@ export function ListaRequisitos() {
       maxHeight={1200}
       showGradients={false}
       displayScrollbar={false}
-      className="mx-auto"
+      // Sin relleno lateral: las filas miden 1000px, igual que las tarjetas y el menú.
+      className="mx-auto [&>[role=listbox]]:!px-0"
       // Sin el contenedor gris que envuelve los elementos.
       frame={false}
     />
