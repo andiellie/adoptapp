@@ -28,12 +28,13 @@ const enlace =
 export function Footer() {
   return (
     <footer id="pie" className="relative mt-12 overflow-hidden bg-[#FAF8F5] font-body text-[#191919] lg:mt-20">
-      <div className="mx-auto max-w-[1600px] px-4 pt-12 sm:px-6 lg:px-[112px]">
+      <div className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6 lg:px-[112px]">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <div>
             <Link href="/" className="inline-block rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191919]">
               <img src={imgLogo} alt="AdoptApp, ir al inicio" width={1600} height={372} className="h-auto w-[180px]" />
             </Link>
+            <p className="mt-3 text-[14px] text-[#595959]">© 2026 AdoptApp. Todos los derechos reservados.</p>
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3">
@@ -61,12 +62,6 @@ export function Footer() {
               </a>
             </div>
           </div>
-        </div>
-
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1fr_2fr]">
-          <p className="text-[14px] text-[#595959]">© 2026 AdoptApp. Todos los derechos reservados.</p>
-          {/* Logo gigante, cortado por el borde inferior. Decorativo: el nombre ya está arriba. */}
-          <img src={imgLogo} alt="" width={1600} height={372} className="-mb-[6%] h-auto w-full lg:-mb-[5%]" />
         </div>
       </div>
     </footer>
