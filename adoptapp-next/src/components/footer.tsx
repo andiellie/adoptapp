@@ -1,158 +1,72 @@
 import Link from "next/link";
-import { Heart } from "lucide-react";
-const imgAsset60 = "/assets/4b5b62d5b4d1da551e6b75e9d040174bc6dd2a6a.webp";
+const imgLogo = "/assets/cb9bec3edf1d487b63415af21583e520fe111544.webp";
+
+const columnas = [
+  {
+    id: "pie-adopcion",
+    titulo: "Adopción",
+    enlaces: [
+      { href: "/adopta", texto: "Perros y gatos en adopción" },
+      { href: "/requisitos", texto: "Requisitos" },
+      { href: "/actividades", texto: "Pasos para adoptar" },
+    ],
+  },
+  {
+    id: "pie-adoptapp",
+    titulo: "AdoptApp",
+    enlaces: [
+      { href: "/", texto: "Inicio" },
+      { href: "/contacto", texto: "Contacto" },
+    ],
+  },
+];
+
+// Área táctil de 44px y foco visible (WCAG 2.5.5 y 2.4.7).
+const enlace =
+  "inline-flex min-h-[44px] min-w-[44px] items-center rounded-[6px] text-[16px] text-[#191919] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191919]";
 
 export function Footer() {
   return (
-    <footer className="bg-[#3a3a3a] mt-12 sm:mt-16 lg:mt-20 py-8 sm:py-10 lg:py-12">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-[112px]">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 mb-6 sm:mb-8">
-          {/* Logo */}
+    <footer id="pie" className="relative mt-12 overflow-hidden bg-[#FAF8F5] font-body text-[#191919] lg:mt-20">
+      <div className="mx-auto max-w-[1600px] px-4 pt-12 sm:px-6 lg:px-[112px]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <div>
-            <div className="h-[100px] sm:h-[120px] w-[100px] sm:w-[120px]">
-              <img 
-                src={imgAsset60} 
-                alt="AdoptApp" 
-                className="h-full w-full object-contain"
-              />
+            <Link href="/" className="inline-block rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191919]">
+              <img src={imgLogo} alt="AdoptApp, ir al inicio" width={1600} height={372} className="h-auto w-[180px]" />
+            </Link>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-3">
+            {columnas.map((columna) => (
+              <nav key={columna.id} aria-labelledby={columna.id}>
+                <h3 id={columna.id} className="font-heading mb-2 text-[16px] text-[#595959]">
+                  {columna.titulo}
+                </h3>
+                <ul>
+                  {columna.enlaces.map(({ href, texto }) => (
+                    <li key={href}>
+                      <Link href={href} className={enlace}>
+                        {texto}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+            <div>
+              <h3 className="font-heading mb-2 text-[16px] text-[#595959]">Créditos</h3>
+              <a href="https://andiesgn.framer.website/" target="_blank" rel="noopener noreferrer" className={enlace}>
+                Diseñado por Andiesgn
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
             </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-heading font-semibold text-[15px] sm:text-[16px] text-white mb-3 sm:mb-4">
-              Enlaces Rápidos
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <Link 
-                  href="/" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Inicio
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/adopta" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Adoptar
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/requisitos" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Requisitos
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/actividades" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Actividades
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Information */}
-          <div>
-            <h3 className="font-heading font-semibold text-[15px] sm:text-[16px] text-white mb-3 sm:mb-4">
-              Información
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <Link 
-                  href="/noticias" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Noticias
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/contacto" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Contacto
-                </Link>
-              </li>
-              <li>
-                <a 
-                  href="#" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Términos y Condiciones
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="#" 
-                  className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-                >
-                  Privacidad
-                </a>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-white/20 pt-6 sm:pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
-            <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[12px] sm:text-[14px] text-white/90 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-left">
-              <span>© 2026 AdoptApp. Todos los derechos reservados.</span>
-              <span className="flex items-center gap-1">
-                Con amor para los animales <Heart className="w-4 h-4 text-[#c8566e] fill-current" />
-              </span>
-            </p>
-            
-            <div className="flex gap-4 sm:gap-6">
-              <a 
-                href="https://facebook.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-              >
-                Facebook
-              </a>
-              <a 
-                href="https://instagram.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-              >
-                Instagram
-              </a>
-              <a 
-                href="https://twitter.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] sm:text-[14px] text-white/80 hover:text-white transition-colors"
-              >
-                Twitter
-              </a>
-            </div>
-          </div>
-          
-          {/* Designed by */}
-          <div className="text-center">
-            <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[12px] sm:text-[13px] text-white/60">
-              Diseñado por{" "}
-              <a
-                href="https://andiesgn.framer.website/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/80 font-semibold hover:text-white transition-colors"
-              >
-                Andiesgn
-              </a>
-            </p>
-          </div>
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1fr_2fr]">
+          <p className="text-[14px] text-[#595959]">© 2026 AdoptApp. Todos los derechos reservados.</p>
+          {/* Logo gigante, cortado por el borde inferior. Decorativo: el nombre ya está arriba. */}
+          <img src={imgLogo} alt="" width={1600} height={372} className="-mb-[6%] h-auto w-full lg:-mb-[5%]" />
         </div>
       </div>
     </footer>

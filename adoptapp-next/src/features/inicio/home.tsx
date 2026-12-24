@@ -1,20 +1,52 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
-const imgRainbowWavySpot = "/assets/b4a443d3f9f22fbd0e150843cffecd44b87748c6.webp";
-const imgDog = "/assets/1caac276dad16fe6ca0aa862c52121033b9f8b2d.webp";
+import { ListaRequisitos } from "@/components/lista-requisitos";
+import { ChevronDown } from "lucide-react";
+import { Adopta } from "@/features/mascotas/adopta";
+import { TarjetasApiladas, type Paso } from "@/components/tarjetas-apiladas";
+
+const titulo = "text-center font-heading text-[36px] font-semibold leading-[40px] text-[#191919]";
+
+const enlace = "font-bold underline underline-offset-4";
+
+const pasos: Paso[] = [
+  {
+    title: "Elige tu compañero",
+    description: (
+      <>
+        Explora los <Link href="/adopta" className={enlace}>perros y gatos en adopción</Link> y filtra por tamaño, edad y energía.
+      </>
+    ),
+    image: "/assets/221edcdb03ae00a663354bac64fa175dd1eb622a.webp",
+  },
+  {
+    title: "Llena el formulario",
+    description: "Desde la ficha de la mascota, cuéntanos sobre ti, tu hogar y tu experiencia con animales.",
+    image: "/assets/5b5af9cdc921622fc1edcad93ae6384825dd318a.webp",
+  },
+  {
+    title: "Verificamos tu solicitud",
+    description: (
+      <>
+        La revisamos en 2 a 3 días hábiles. Si cumples los <Link href="/requisitos" className={enlace}>requisitos</Link>, coordinamos una visita a tu casa.
+      </>
+    ),
+    image: "/assets/b7b6b324897c2722bf0b0c77114dc7669386e8a2.webp",
+  },
+  {
+    title: "Bienvenido a casa",
+    description: "Recibes a tu nueva mascota y te acompañamos con seguimiento después de la adopción.",
+    image: "/assets/c48c81a06075cd7d12914cab41acd036ae7c937b.webp",
+  },
+];
 
 export function Home() {
-  const [showMore, setShowMore] = useState(false);
-
   return (
     <div className="min-h-screen bg-white pt-[70px] sm:pt-[80px] lg:pt-[90px]">
       <div className="max-w-[1728px] mx-auto px-4 sm:px-6 lg:px-[112px]">
-        <div className="relative min-h-[600px] sm:min-h-[700px] lg:min-h-[800px] flex items-center">
+        <div className="relative min-h-[calc(100svh-90px)] flex items-center justify-center text-center">
           {/* Left Content */}
-          <div className="w-full lg:w-1/2 z-10 relative">
-            <h1 className="font-heading font-semibold text-[48px] leading-[48px] text-[#191919] mb-6 sm:mb-8">
+          <div className="flex flex-col items-center">
+            <h1 className="font-heading font-semibold text-[48px] leading-[48px] sm:text-[64px] sm:leading-[64px] lg:text-[80px] lg:leading-[80px] text-[#191919] mb-6 sm:mb-8">
               Conecta con
               <br />
               tu nuevo
@@ -24,132 +56,35 @@ export function Home() {
               de vida
             </h1>
             
-            <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[16px] sm:text-[20px] lg:text-[24px] text-[#1e1e1e] mb-6 sm:mb-8 max-w-[545px]">
+            <p className="font-body tracking-[-0.02em] font-semibold text-[16px] sm:text-[20px] lg:text-[24px] text-[#1e1e1e] mb-6 sm:mb-8 max-w-[545px]">
               AdoptApp crea conciencia sobre el bienestar animal de la mano de los refugios de la comunidad local.
             </p>
 
-            {/* Contenido expandible */}
-            {showMore && (
-              <div className="mb-6 sm:mb-8 max-w-[545px] space-y-3 sm:space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] lg:text-[18px] text-[#1e1e1e] leading-relaxed">
-                  Desde 2020, hemos conectado a más de 500 mascotas con familias amorosas. Trabajamos en colaboración con 15 refugios locales, brindando atención veterinaria, rehabilitación y preparación para que cada animal encuentre su hogar perfecto.
-                </p>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] lg:text-[18px] text-[#1e1e1e] leading-relaxed">
-                  Nuestro proceso incluye evaluaciones de comportamiento, vacunación completa, esterilización y seguimiento post-adopción. Creemos que cada mascota merece una segunda oportunidad y cada familia merece encontrar a su compañero ideal.
-                </p>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] lg:text-[18px] text-[#1e1e1e] leading-relaxed">
-                  Únete a nuestra comunidad de más de 1000 familias felices que han transformado vidas a través de la adopción responsable.
-                </p>
-              </div>
-            )}
-            
-            <button
-              onClick={() => setShowMore(!showMore)}
-              className="inline-block bg-[#4074d4] text-[#fcf9e5] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[16px] sm:text-[20px] lg:text-[24px] px-8 sm:px-10 lg:px-12 py-3 sm:py-3.5 lg:py-4 rounded-[12px] shadow-[0px_4px_10.6px_0px_rgba(0,0,0,0.13)] hover:bg-[#3563b8] transition-colors"
-            >
-              {showMore ? "Ver menos" : "Saber más"}
-            </button>
-          </div>
-          
-          {/* Right Content - Dog Image with Colorful Background */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-[600px] sm:h-[700px] lg:h-[800px] hidden lg:flex items-center justify-center">
-            {/* Blurred colorful background with rotation animation */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="rotate-[-14.79deg] animate-[spin_20s_linear_infinite]">
-                <img 
-                  src={imgRainbowWavySpot} 
-                  alt=""
-                  className="w-[700px] lg:w-[800px] xl:w-[940px] h-[540px] lg:h-[620px] xl:h-[720px] object-contain opacity-80 blur-[25px]"
-                />
-              </div>
-            </div>
-            
-            {/* Dog Image with floating animation */}
-            <div className="relative z-10 animate-[float_6s_ease-in-out_infinite]">
-              <img 
-                src={imgDog} 
-                alt="Golden Retriever"
-                className="w-[640px] lg:w-[728px] xl:w-[856px] h-[660px] lg:h-[748px] xl:h-[880px] object-contain"
-              />
-            </div>
-          </div>
-        </div>
-        
-        {/* Statistics or Features Section */}
-        <div className="py-12 sm:py-16 lg:py-20 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
-          <div className="text-center">
-            <div className="text-[36px] sm:text-[42px] lg:text-[48px] font-['Unbounded:Medium',sans-serif] font-medium text-[#4074d4] mb-2">
-              500+
-            </div>
-            <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[16px] sm:text-[18px] lg:text-[20px] text-[#1e1e1e]">
-              Mascotas adoptadas
-            </p>
-          </div>
-          
-          <div className="text-center">
-            <div className="text-[36px] sm:text-[42px] lg:text-[48px] font-['Unbounded:Medium',sans-serif] font-medium text-[#c8566e] mb-2">
-              15+
-            </div>
-            <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[16px] sm:text-[18px] lg:text-[20px] text-[#1e1e1e]">
-              Refugios asociados
-            </p>
-          </div>
-          
-          <div className="text-center">
-            <div className="text-[36px] sm:text-[42px] lg:text-[48px] font-['Unbounded:Medium',sans-serif] font-medium text-[#7db7d9] mb-2">
-              1000+
-            </div>
-            <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[16px] sm:text-[18px] lg:text-[20px] text-[#1e1e1e]">
-              Familias felices
-            </p>
+            <a href="#requisitos" className="mt-4 flex flex-col items-center gap-2 font-body font-bold text-[16px] text-[#191919] hover:text-[#4074d4] transition-colors">
+              Desliza y conoce el proceso
+              <ChevronDown aria-hidden="true" className="w-8 h-8 motion-safe:animate-bounce" />
+            </a>
           </div>
         </div>
 
-        {/* Mission Section */}
-        <div className="py-12 sm:py-16 lg:py-20 bg-[#ebe8d6] rounded-[30px] sm:rounded-[40px] lg:rounded-[55px] px-6 sm:px-10 lg:px-16 mb-12 sm:mb-16 lg:mb-20">
-          <h2 className="font-heading font-medium text-[36px] text-[#1e1e1e] text-center mb-12 sm:mb-16 lg:mb-20 animate-[fadeInUp_0.6s_ease-out]">
-            Nuestra Misión
+        <section id="requisitos" aria-labelledby="requisitos-titulo" className="scroll-mt-[90px] py-16">
+          <h2 id="requisitos-titulo" className={`mb-12 ${titulo}`}>
+            Así adoptas con AdoptApp
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-            <div className="animate-[fadeInLeft_0.8s_ease-out]">
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[16px] sm:text-[18px] lg:text-[20px] text-[#1e1e1e] mb-4 sm:mb-6">
-                Somos una asociación que trabaja de la mano de los refugios de la comunidad. Rescatamos animales en situación de calle para rehabilitarlos y posteriormente buscarles un hogar.
-              </p>
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] lg:text-[18px] text-[#1e1e1e]">
-                Creemos que cada animal merece una segunda oportunidad y una familia que los ame. Trabajamos incansablemente para crear conciencia sobre el bienestar animal y promover la adopción responsable.
-              </p>
-            </div>
-            <div className="bg-white rounded-[25px] sm:rounded-[32px] lg:rounded-[39px] p-6 sm:p-7 lg:p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-[fadeInRight_0.8s_ease-out]">
-              <h3 className="font-heading font-semibold text-[20px] sm:text-[22px] lg:text-[24px] text-[#1e1e1e] mb-3 sm:mb-4">
-                ¿Cómo puedes ayudar?
-              </h3>
-              <ul className="space-y-2 sm:space-y-3 font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[15px] lg:text-[16px] text-[#1e1e1e]">
-                <li className="flex items-start group animate-[slideInRight_0.6s_ease-out_0.2s_both] hover:translate-x-2 transition-transform duration-300">
-                  <span className="text-[#4074d4] mr-2 group-hover:scale-125 transition-transform duration-300">•</span>
-                  Adopta una mascota y dale un hogar
-                </li>
-                <li className="flex items-start group animate-[slideInRight_0.6s_ease-out_0.3s_both] hover:translate-x-2 transition-transform duration-300">
-                  <span className="text-[#4074d4] mr-2 group-hover:scale-125 transition-transform duration-300">•</span>
-                  Conviértete en hogar temporal
-                </li>
-                <li className="flex items-start group animate-[slideInRight_0.6s_ease-out_0.4s_both] hover:translate-x-2 transition-transform duration-300">
-                  <span className="text-[#4074d4] mr-2 group-hover:scale-125 transition-transform duration-300">•</span>
-                  Dona para los cuidados médicos
-                </li>
-                <li className="flex items-start group animate-[slideInRight_0.6s_ease-out_0.5s_both] hover:translate-x-2 transition-transform duration-300">
-                  <span className="text-[#4074d4] mr-2 group-hover:scale-125 transition-transform duration-300">•</span>
-                  Difunde nuestras historias
-                </li>
-              </ul>
-              <Link
-                href="/requisitos"
-                className="mt-4 sm:mt-5 lg:mt-6 inline-block text-[#4074d4] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[14px] sm:text-[15px] lg:text-[16px] hover:underline hover:translate-x-2 transition-all duration-300"
-              >
-                Ver requisitos para adoptar →
-              </Link>
-            </div>
-          </div>
-        </div>
+          <TarjetasApiladas pasos={pasos} />
+
+          <h3 className="mt-20 mb-8 text-center font-heading text-[24px] font-semibold text-[#191919]">
+            Lo que necesitas
+          </h3>
+          <ListaRequisitos />
+        </section>
+
+        <section id="adopta" aria-labelledby="adopta-titulo" className="scroll-mt-[90px] py-16">
+          <h2 id="adopta-titulo" className={`mb-12 ${titulo}`}>
+            Perros y gatos que te esperan
+          </h2>
+          <Adopta limite={12} />
+        </section>
       </div>
     </div>
   );

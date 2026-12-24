@@ -19,7 +19,7 @@ export function NewsDetail() {
           </h1>
           <button
             onClick={() => router.push("/noticias")}
-            className="bg-[#4074d4] text-white px-8 py-3 rounded-[15px] font-['Helvetica_Roman',sans-serif] text-[18px] hover:bg-[#3064c4] transition-colors"
+            className="bg-[#4074d4] text-white px-8 py-3 rounded-[15px] font-body text-[18px] hover:bg-[#3064c4] transition-colors"
           >
             Volver a Noticias
           </button>
@@ -58,7 +58,7 @@ export function NewsDetail() {
         {/* Back Button */}
         <button
           onClick={() => router.push("/noticias")}
-          className="flex items-center gap-2 text-[#4074d4] font-['Helvetica_Roman',sans-serif] text-[16px] mb-8 hover:underline transition-colors"
+          className="flex items-center gap-2 text-[#4074d4] font-body text-[16px] mb-8 hover:underline transition-colors"
         >
           <ArrowLeft className="w-5 h-5" />
           Volver a Noticias
@@ -66,7 +66,7 @@ export function NewsDetail() {
 
         {/* Article Header */}
         <div className="mb-8">
-          <span className="inline-block bg-[#4074d4] text-white px-6 py-2 rounded-full text-[14px] font-['Helvetica_Roman',sans-serif] mb-4">
+          <span className="inline-block bg-[#4074d4] text-white px-6 py-2 rounded-full text-[14px] font-body mb-4">
             {article.category}
           </span>
           
@@ -78,13 +78,13 @@ export function NewsDetail() {
           <div className="flex flex-wrap gap-6 mb-6 text-[#666]">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5" />
-              <span className="font-['Helvetica_Roman',sans-serif] text-[16px]">
+              <span className="font-body text-[16px]">
                 {formatDate(article.date)}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <User className="w-5 h-5" />
-              <span className="font-['Helvetica_Roman',sans-serif] text-[16px]">
+              <span className="font-body text-[16px]">
                 {article.author}
               </span>
             </div>
@@ -95,7 +95,7 @@ export function NewsDetail() {
             {article.tags.map((tag, index) => (
               <span
                 key={index}
-                className="bg-[#ebe8d6] text-[#1e1e1e] px-4 py-1 rounded-full text-[12px] font-['Helvetica_Roman',sans-serif] flex items-center gap-1"
+                className="bg-[#ebe8d6] text-[#1e1e1e] px-4 py-1 rounded-full text-[12px] font-body flex items-center gap-1"
               >
                 <Tag className="w-3 h-3" />
                 {tag}
@@ -105,7 +105,7 @@ export function NewsDetail() {
 
           {/* Share Buttons */}
           <div className="flex items-center gap-4 flex-wrap">
-            <span className="font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e]">
+            <span className="font-body text-[16px] text-[#1e1e1e]">
               Compartir:
             </span>
             <button
@@ -153,14 +153,14 @@ export function NewsDetail() {
                 const parts = paragraph.split('\n');
                 return (
                   <div key={index} className="mb-6">
-                    <p className="font-['Helvetica_Roman',sans-serif] text-[18px] text-[#1e1e1e] leading-relaxed mb-3">
+                    <p className="font-body text-[18px] text-[#1e1e1e] leading-relaxed mb-3">
                       {parts[0]}
                     </p>
                     <ul className="list-none space-y-2 ml-4">
                       {parts.slice(1).map((item, itemIndex) => (
                         <li
                           key={itemIndex}
-                          className="font-['Helvetica_Roman',sans-serif] text-[18px] text-[#1e1e1e] leading-relaxed flex items-start gap-2"
+                          className="font-body text-[18px] text-[#1e1e1e] leading-relaxed flex items-start gap-2"
                         >
                           <span className="text-[#4074d4] font-bold">•</span>
                           <span>{item.replace('•', '').trim()}</span>
@@ -174,7 +174,7 @@ export function NewsDetail() {
               return (
                 <p
                   key={index}
-                  className="font-['Helvetica_Roman',sans-serif] text-[18px] text-[#1e1e1e] leading-relaxed mb-6"
+                  className="font-body text-[18px] text-[#1e1e1e] leading-relaxed mb-6"
                 >
                   {paragraph}
                 </p>
@@ -204,13 +204,13 @@ export function NewsDetail() {
                     />
                   </div>
                   <div className="p-6">
-                    <span className="inline-block bg-[#ebe8d6] text-[#1e1e1e] px-3 py-1 rounded-full text-[12px] font-['Helvetica_Roman',sans-serif] mb-3">
+                    <span className="inline-block bg-[#ebe8d6] text-[#1e1e1e] px-3 py-1 rounded-full text-[12px] font-body mb-3">
                       {news.category}
                     </span>
                     <h3 className="font-heading font-normal text-[18px] text-[#1e1e1e] mb-2 line-clamp-2">
                       {news.title}
                     </h3>
-                    <p className="font-['Helvetica_Roman',sans-serif] text-[14px] text-[#666] line-clamp-2">
+                    <p className="font-body text-[14px] text-[#666] line-clamp-2">
                       {news.excerpt}
                     </p>
                   </div>
@@ -225,12 +225,12 @@ export function NewsDetail() {
           <h3 className="font-heading font-normal text-[32px] mb-4">
             ¿Te gustó esta noticia?
           </h3>
-          <p className="font-['Helvetica_Roman',sans-serif] text-[18px] mb-6 max-w-[600px] mx-auto">
+          <p className="font-body text-[18px] mb-6 max-w-[600px] mx-auto">
             Mantente informado sobre el bienestar animal y encuentra a tu compañero perfecto en AdoptApp.
           </p>
           <Link
             href="/adopta"
-            className="inline-block bg-white text-[#4074d4] px-8 py-4 rounded-[15px] font-['Helvetica_Roman',sans-serif] text-[18px] hover:bg-[#f5f5f5] transition-colors"
+            className="inline-block bg-white text-[#4074d4] px-8 py-4 rounded-[15px] font-body text-[18px] hover:bg-[#f5f5f5] transition-colors"
           >
             Explorar Mascotas
           </Link>

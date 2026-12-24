@@ -59,7 +59,7 @@ export function AdoptionForm() {
         <div key={step} className="flex items-center">
           <div
             className={`
-              w-12 h-12 rounded-full flex items-center justify-center font-['Helvetica_Roman',sans-serif] text-[18px] transition-colors
+              w-12 h-12 rounded-full flex items-center justify-center font-body text-[18px] transition-colors
               ${currentStep >= step 
                 ? 'bg-[#4074d4] text-white' 
                 : 'bg-[#f5f5f5] text-[#666]'
@@ -84,7 +84,7 @@ export function AdoptionForm() {
           <h1 className="font-heading font-normal text-[48px] text-[#1e1e1e] mb-4">
             Formulario de Adopción
           </h1>
-          <p className="font-['Helvetica_Roman',sans-serif] text-[20px] text-[#666]">
+          <p className="font-body text-[20px] text-[#666]">
             Para adoptar a <span className="text-[#4074d4]">{pet.name}</span>
           </p>
         </div>
@@ -100,7 +100,7 @@ export function AdoptionForm() {
               </h2>
               
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   Nombre completo *
                 </label>
                 <input
@@ -108,14 +108,14 @@ export function AdoptionForm() {
                   required
                   value={formData.fullName}
                   onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                   placeholder="Juan Pérez García"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                     Email *
                   </label>
                   <input
@@ -123,13 +123,13 @@ export function AdoptionForm() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="juan@email.com"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                     Teléfono *
                   </label>
                   <input
@@ -137,14 +137,14 @@ export function AdoptionForm() {
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                    className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="(55) 1234-5678"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   Dirección completa *
                 </label>
                 <input
@@ -152,14 +152,14 @@ export function AdoptionForm() {
                   required
                   value={formData.address}
                   onChange={(e) => setFormData({...formData, address: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                   placeholder="Calle, número, colonia"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                     Ciudad *
                   </label>
                   <input
@@ -167,13 +167,13 @@ export function AdoptionForm() {
                     required
                     value={formData.city}
                     onChange={(e) => setFormData({...formData, city: e.target.value})}
-                    className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="Gómez Palacio"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                     Estado *
                   </label>
                   <input
@@ -181,7 +181,7 @@ export function AdoptionForm() {
                     required
                     value={formData.state}
                     onChange={(e) => setFormData({...formData, state: e.target.value})}
-                    className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="Durango"
                   />
                 </div>
@@ -197,14 +197,14 @@ export function AdoptionForm() {
               </h2>
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   Tipo de vivienda *
                 </label>
                 <select
                   required
                   value={formData.housingType}
                   onChange={(e) => setFormData({...formData, housingType: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                 >
                   <option value="">Selecciona una opción</option>
                   <option value="casa">Casa</option>
@@ -214,14 +214,14 @@ export function AdoptionForm() {
               </div>
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   ¿Eres propietario o rentas? *
                 </label>
                 <select
                   required
                   value={formData.ownsHome}
                   onChange={(e) => setFormData({...formData, ownsHome: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                 >
                   <option value="">Selecciona una opción</option>
                   <option value="propietario">Propietario</option>
@@ -231,14 +231,14 @@ export function AdoptionForm() {
 
               {formData.ownsHome === "renta" && (
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                     ¿Tienes permiso del propietario para tener mascotas? *
                   </label>
                   <select
                     required
                     value={formData.landlordPermission}
                     onChange={(e) => setFormData({...formData, landlordPermission: e.target.value})}
-                    className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                   >
                     <option value="">Selecciona una opción</option>
                     <option value="si">Sí</option>
@@ -248,14 +248,14 @@ export function AdoptionForm() {
               )}
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   ¿Tienes patio o jardín? *
                 </label>
                 <select
                   required
                   value={formData.hasYard}
                   onChange={(e) => setFormData({...formData, hasYard: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                 >
                   <option value="">Selecciona una opción</option>
                   <option value="si">Sí</option>
@@ -273,14 +273,14 @@ export function AdoptionForm() {
               </h2>
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   ¿Has tenido mascotas antes? *
                 </label>
                 <select
                   required
                   value={formData.hadPetsBefore}
                   onChange={(e) => setFormData({...formData, hadPetsBefore: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                 >
                   <option value="">Selecciona una opción</option>
                   <option value="si">Sí</option>
@@ -289,14 +289,14 @@ export function AdoptionForm() {
               </div>
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   ¿Tienes otras mascotas actualmente? *
                 </label>
                 <select
                   required
                   value={formData.currentPets}
                   onChange={(e) => setFormData({...formData, currentPets: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                 >
                   <option value="">Selecciona una opción</option>
                   <option value="ninguna">Ninguna</option>
@@ -308,7 +308,7 @@ export function AdoptionForm() {
               </div>
 
               <div>
-                <label className="block font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] mb-2">
+                <label className="block font-body text-[16px] text-[#1e1e1e] mb-2">
                   Cuéntanos sobre tu experiencia con mascotas *
                 </label>
                 <textarea
@@ -316,7 +316,7 @@ export function AdoptionForm() {
                   rows={5}
                   value={formData.petExperience}
                   onChange={(e) => setFormData({...formData, petExperience: e.target.value})}
-                  className="w-full bg-white rounded-[15px] px-4 py-3 font-['Helvetica_Roman',sans-serif] text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4] resize-none"
+                  className="w-full bg-white rounded-[15px] px-4 py-3 font-body text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4] resize-none"
                   placeholder="Describe tu experiencia previa con mascotas, cómo las cuidabas, etc."
                 ></textarea>
               </div>
@@ -337,7 +337,7 @@ export function AdoptionForm() {
                     <h3 className="font-heading font-semibold text-[18px] text-[#1e1e1e] mb-2">
                       Importante
                     </h3>
-                    <p className="font-['Helvetica_Roman',sans-serif] text-[14px] text-[#1e1e1e]">
+                    <p className="font-body text-[14px] text-[#1e1e1e]">
                       Al adoptar a {pet.name}, te comprometes a proporcionarle un hogar amoroso de por vida. 
                       Lee cuidadosamente cada punto antes de continuar.
                     </p>
@@ -354,7 +354,7 @@ export function AdoptionForm() {
                     onChange={(e) => setFormData({...formData, agreeToSterilize: e.target.checked})}
                     className="mt-1 w-5 h-5 accent-[#4074d4]"
                   />
-                  <span className="font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e]">
+                  <span className="font-body text-[16px] text-[#1e1e1e]">
                     Me comprometo a esterilizar a la mascota si aún no lo está (aplica para cachorros)
                   </span>
                 </label>
@@ -367,7 +367,7 @@ export function AdoptionForm() {
                     onChange={(e) => setFormData({...formData, agreeToVaccinate: e.target.checked})}
                     className="mt-1 w-5 h-5 accent-[#4074d4]"
                   />
-                  <span className="font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e]">
+                  <span className="font-body text-[16px] text-[#1e1e1e]">
                     Me comprometo a mantener al día las vacunas y controles veterinarios
                   </span>
                 </label>
@@ -380,7 +380,7 @@ export function AdoptionForm() {
                     onChange={(e) => setFormData({...formData, agreeToFollow: e.target.checked})}
                     className="mt-1 w-5 h-5 accent-[#4074d4]"
                   />
-                  <span className="font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e]">
+                  <span className="font-body text-[16px] text-[#1e1e1e]">
                     Acepto el seguimiento de AdoptApp durante los primeros meses
                   </span>
                 </label>
@@ -393,7 +393,7 @@ export function AdoptionForm() {
                     onChange={(e) => setFormData({...formData, agreeToTerms: e.target.checked})}
                     className="mt-1 w-5 h-5 accent-[#4074d4]"
                   />
-                  <span className="font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e]">
+                  <span className="font-body text-[16px] text-[#1e1e1e]">
                     He leído y acepto los términos y condiciones de adopción
                   </span>
                 </label>
@@ -407,14 +407,14 @@ export function AdoptionForm() {
               <button
                 type="button"
                 onClick={() => setCurrentStep(currentStep - 1)}
-                className="flex-1 bg-white text-[#1e1e1e] font-['Helvetica_Roman',sans-serif] font-bold text-[18px] py-4 rounded-[15px] hover:bg-[#f5f5f5] transition-colors"
+                className="flex-1 bg-white text-[#1e1e1e] font-body font-bold text-[18px] py-4 rounded-[15px] hover:bg-[#f5f5f5] transition-colors"
               >
                 Anterior
               </button>
             )}
             <button
               type="submit"
-              className="flex-1 bg-[#4074d4] text-white font-['Helvetica_Roman',sans-serif] font-bold text-[18px] py-4 rounded-[15px] hover:bg-[#3563b8] transition-colors shadow-lg"
+              className="flex-1 bg-[#4074d4] text-white font-body font-bold text-[18px] py-4 rounded-[15px] hover:bg-[#3563b8] transition-colors shadow-lg"
             >
               {currentStep === 4 ? 'Enviar solicitud' : 'Siguiente'}
             </button>

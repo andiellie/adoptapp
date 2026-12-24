@@ -1,6 +1,6 @@
 const fuentes = [
   { nombre: "PolySans Median", uso: "Títulos", clase: "font-heading", token: "--font-heading" },
-  { nombre: "Helvetica Roman", uso: "Texto e interfaz", clase: "font-body", token: "--font-body" },
+  { nombre: "Satoshi", uso: "Texto e interfaz", clase: "font-body", token: "--font-body" },
 ];
 
 const escala = [

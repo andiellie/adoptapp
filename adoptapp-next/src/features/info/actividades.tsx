@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { TarjetasApiladas } from "@/components/tarjetas-apiladas";
 const imgVet = "/assets/c48c81a06075cd7d12914cab41acd036ae7c937b.webp";
 const imgOnline = "/assets/5b5af9cdc921622fc1edcad93ae6384825dd318a.webp";
 const imgHappy = "/assets/221edcdb03ae00a663354bac64fa175dd1eb622a.webp";
-const imgDog = "/assets/52076419c5d96c187d275f5c3aa780395fc3c0b9.webp";
-const imgHearts = "/assets/d0de88836205faa65de4e6694d3c313eb906537f.webp";
 
 export function Actividades() {
   const steps = [
@@ -16,7 +15,9 @@ export function Actividades() {
       title: "Alta en Plataforma",
       description: "Cuando las mascotas están preparadas para ser adoptadas se dan de alta en la plataforma para que las personas llenen el formulario de adopción.",
       image: imgOnline,
-      badge: "adoptapp"
+      badge: "adoptapp",
+      perro: "/assets/52076419c5d96c187d275f5c3aa780395fc3c0b9.webp",
+      adorno: "/assets/d0de88836205faa65de4e6694d3c313eb906537f.webp"
     },
     {
       title: "Nueva Familia",
@@ -33,56 +34,7 @@ export function Actividades() {
           Pasos para adoptar
         </h1>
 
-        {/* Steps Container */}
-        <div className="bg-[#ebe8d6] rounded-[39px] py-16 px-12 mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start relative">
-            {steps.map((step, index) => (
-              <div key={index} className="text-center">
-                {/* Image */}
-                <div className="relative mb-6 flex justify-center">
-                  <div className="relative">
-                    {/* Background decoration for middle step */}
-                    {index === 1 && (
-                      <>
-                        <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-32 h-32">
-                          <img src={imgHearts} alt="" className="w-full h-full object-contain opacity-50" />
-                        </div>
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-[#7db7d9] rounded-lg -z-10" />
-                      </>
-                    )}
-                    <div className="relative w-64 h-64 flex items-center justify-center">
-                      <img
-                        src={step.image}
-                        alt={step.title}
-                        className="max-w-full max-h-full object-contain"
-                      />
-                      {step.badge && (
-                        <>
-                          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-24 h-24">
-                            <img src={imgDog} alt="Dog" className="w-full h-full object-contain" />
-                          </div>
-                          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full shadow-md">
-                            <span className="font-['Helvetica_Roman',sans-serif] text-[12px] text-black tracking-wider">
-                              {step.badge}
-                            </span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Text */}
-                <h3 className="font-heading font-semibold text-[20px] text-[#1e1e1e] mb-4">
-                  {step.title}
-                </h3>
-                <p className="font-['Helvetica_Roman',sans-serif] text-[16px] text-[#1e1e1e] leading-relaxed max-w-xs mx-auto">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <TarjetasApiladas pasos={steps} className="mb-16" />
 
         {/* Additional Info Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
@@ -90,7 +42,7 @@ export function Actividades() {
             <h2 className="font-heading font-medium text-[36px] text-[#1e1e1e] mb-6">
               ¿Por qué adoptar?
             </h2>
-            <ul className="space-y-4 font-['Helvetica_Roman',sans-serif] text-[18px] text-[#1e1e1e]">
+            <ul className="space-y-4 font-body text-[18px] text-[#1e1e1e]">
               <li className="flex items-start">
                 <span className="text-[#4074d4] text-[24px] mr-3">•</span>
                 <span>Salvas una vida y le das una segunda oportunidad</span>
@@ -118,7 +70,7 @@ export function Actividades() {
             <h2 className="font-heading font-medium text-[36px] text-[#1e1e1e] mb-6">
               Después de la adopción
             </h2>
-            <ul className="space-y-4 font-['Helvetica_Roman',sans-serif] text-[18px] text-[#1e1e1e]">
+            <ul className="space-y-4 font-body text-[18px] text-[#1e1e1e]">
               <li className="flex items-start">
                 <span className="text-[#c8566e] text-[24px] mr-3">•</span>
                 <span>Seguimiento mensual durante los primeros 3 meses</span>
@@ -148,12 +100,12 @@ export function Actividades() {
           <h2 className="font-heading font-medium text-[36px] text-white mb-4">
             ¿Listo para adoptar?
           </h2>
-          <p className="font-['Helvetica_Roman',sans-serif] text-[20px] text-white mb-8 max-w-2xl mx-auto">
+          <p className="font-body text-[20px] text-white mb-8 max-w-2xl mx-auto">
             Miles de mascotas están esperando por ti. Encuentra a tu compañero perfecto hoy.
           </p>
           <Link
             href="/adopta"
-            className="inline-block bg-white text-[#4074d4] font-['Helvetica_Roman',sans-serif] font-bold text-[24px] px-12 py-4 rounded-[20px] hover:shadow-xl transition-shadow"
+            className="inline-block bg-white text-[#4074d4] font-body font-bold text-[24px] px-12 py-4 rounded-[20px] hover:shadow-xl transition-shadow"
           >
             Ver mascotas disponibles
           </Link>

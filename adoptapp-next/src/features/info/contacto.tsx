@@ -52,7 +52,7 @@ export function Contacto() {
                 <h3 className="font-heading font-semibold text-[18px] sm:text-[20px] text-[#1e1e1e] mb-2">
                   Dirección
                 </h3>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
+                <p className="font-body tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
                   Constitución, Oriente #328, Centro de Gómez
                   <br />
                   C.P. 35000 Gómez Palacio, Dgo.
@@ -63,7 +63,7 @@ export function Contacto() {
                 <h3 className="font-heading font-semibold text-[18px] sm:text-[20px] text-[#1e1e1e] mb-2">
                   Horario
                 </h3>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
+                <p className="font-body tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
                   11:00 a.m. a 7:00 p.m.
                   <br />
                   De Lunes a Viernes
@@ -127,52 +127,52 @@ export function Contacto() {
               
               <form className="space-y-3 sm:space-y-4">
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
                     Nombre completo
                   </label>
                   <input
                     type="text"
-                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-body tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="Tu nombre"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
                     Email
                   </label>
                   <input
                     type="email"
-                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-body tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="tu@email.com"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
                     Teléfono
                   </label>
                   <input
                     type="tel"
-                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
+                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-body tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4]"
                     placeholder="(55) 1234-5678"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
+                  <label className="block font-body tracking-[-0.02em] font-semibold text-[14px] sm:text-[16px] text-[#1e1e1e] mb-2">
                     Mensaje
                   </label>
                   <textarea
                     rows={5}
-                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4] resize-none"
+                    className="w-full bg-white rounded-[12px] sm:rounded-[15px] px-3 sm:px-4 py-2.5 sm:py-3 font-body tracking-[-0.02em] text-[14px] sm:text-[16px] outline-none focus:ring-2 focus:ring-[#4074d4] resize-none"
                     placeholder="¿En qué podemos ayudarte?"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#4074d4] text-white font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[16px] sm:text-[18px] lg:text-[20px] py-3 sm:py-3.5 lg:py-4 rounded-[12px] sm:rounded-[15px] hover:bg-[#3563b8] transition-colors shadow-lg"
+                  className="w-full bg-[#4074d4] text-white font-body tracking-[-0.02em] font-bold text-[16px] sm:text-[18px] lg:text-[20px] py-3 sm:py-3.5 lg:py-4 rounded-[12px] sm:rounded-[15px] hover:bg-[#3563b8] transition-colors shadow-lg"
                 >
                   Enviar mensaje
                 </button>
@@ -192,7 +192,7 @@ export function Contacto() {
               <h3 className="font-heading font-semibold text-[18px] sm:text-[20px] text-[#1e1e1e] mb-2 sm:mb-3">
                 ¿Cuánto cuesta adoptar?
               </h3>
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
+              <p className="font-body tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
                 La adopción es gratuita. Solo se solicita una donación voluntaria para apoyar los gastos médicos de otras mascotas en el refugio.
               </p>
             </div>
@@ -201,7 +201,7 @@ export function Contacto() {
               <h3 className="font-heading font-semibold text-[18px] sm:text-[20px] text-[#1e1e1e] mb-2 sm:mb-3">
                 ¿Puedo adoptar si vivo en departamento?
               </h3>
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
+              <p className="font-body tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
                 Sí, siempre y cuando cuentes con el espacio adecuado y el permiso del propietario. Te ayudaremos a encontrar la mascota ideal para tu hogar.
               </p>
             </div>
@@ -210,7 +210,7 @@ export function Contacto() {
               <h3 className="font-heading font-semibold text-[18px] sm:text-[20px] text-[#1e1e1e] mb-2 sm:mb-3">
                 ¿Cuánto tiempo tarda el proceso?
               </h3>
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
+              <p className="font-body tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
                 Generalmente de 3 a 7 días, dependiendo de la evaluación del hogar y la disponibilidad para la entrega.
               </p>
             </div>
@@ -219,7 +219,7 @@ export function Contacto() {
               <h3 className="font-heading font-semibold text-[18px] sm:text-[20px] text-[#1e1e1e] mb-2 sm:mb-3">
                 ¿Las mascotas están vacunadas?
               </h3>
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
+              <p className="font-body tracking-[-0.02em] text-[14px] sm:text-[16px] text-[#1e1e1e]">
                 Sí, todas nuestras mascotas están vacunadas, desparasitadas y la mayoría esterilizadas antes de ser entregadas.
               </p>
             </div>

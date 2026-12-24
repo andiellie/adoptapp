@@ -15,7 +15,7 @@ const fonts: { name: string; family: string; weightName: string; weightValue: nu
   { name: "Unbounded Regular", family: "Unbounded", weightName: "Regular", weightValue: 400, uso: "Marca / headings / botones (peso por defecto)" },
   { name: "Unbounded Medium", family: "Unbounded", weightName: "Medium", weightValue: 500, uso: "Marca / headings / botones (énfasis)" },
   { name: "Unbounded SemiBold", family: "Unbounded", weightName: "SemiBold", weightValue: 600, uso: "Marca / headings / botones (mayor énfasis)" },
-  { name: "Helvetica Neue Regular", family: "Helvetica Roman", weightName: "Regular", weightValue: 400, uso: "Cuerpo de texto, párrafos, labels, inputs (letter-spacing -2%)" },
+  { name: "Helvetica Neue Regular", family: "Satoshi", weightName: "Regular", weightValue: 400, uso: "Cuerpo de texto, párrafos, labels, inputs (letter-spacing -2%)" },
 ];
 
 const textSizes: { token: string; desktop: number; mobile: number }[] = [
@@ -41,7 +41,7 @@ export function DesignSystem() {
         <h1 className="font-heading font-normal text-[48px] text-[var(--color-ink)] mb-2 mt-8">
           Design System
         </h1>
-        <p className="font-['Helvetica_Roman',sans-serif] text-[var(--text-md)] text-[var(--color-muted)] mb-12">
+        <p className="font-body text-[var(--text-md)] text-[var(--color-muted)] mb-12">
           Colores, tipografía y radio de esquina de AdoptApp.
         </p>
 
@@ -57,7 +57,7 @@ export function DesignSystem() {
                   className="h-24 border-b border-[var(--color-border)]"
                   style={{ backgroundColor: color.hex }}
                 />
-                <div className="p-3 font-['Helvetica_Roman',sans-serif]">
+                <div className="p-3 font-body">
                   <p className="text-[var(--text-sm)] font-semibold text-[var(--color-ink)]">{color.name}</p>
                   <p className="text-[var(--text-xs)] text-[var(--color-muted)]">{color.hex}</p>
                   <p className="text-[var(--text-xs)] text-[var(--color-muted)]">{color.varName}</p>
@@ -76,20 +76,20 @@ export function DesignSystem() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[var(--color-border)]">
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Nombre</th>
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Familia (CSS)</th>
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Peso</th>
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Uso</th>
-                  <th className="py-2 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Muestra</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Nombre</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Familia (CSS)</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Peso</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Uso</th>
+                  <th className="py-2 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Muestra</th>
                 </tr>
               </thead>
               <tbody>
                 {fonts.map((font) => (
                   <tr key={font.name} className="border-b border-[var(--color-border)]">
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] font-semibold text-[var(--color-ink)]">{font.name}</td>
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] text-[var(--color-muted)]">{font.family}</td>
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] text-[var(--color-muted)]">{font.weightName} ({font.weightValue})</td>
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] text-[var(--color-muted)]">{font.uso}</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] font-semibold text-[var(--color-ink)]">{font.name}</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] text-[var(--color-muted)]">{font.family}</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] text-[var(--color-muted)]">{font.weightName} ({font.weightValue})</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] text-[var(--color-muted)]">{font.uso}</td>
                     <td className="py-3">
                       <span
                         className="text-[var(--text-lg)] text-[var(--color-ink)]"
@@ -114,21 +114,21 @@ export function DesignSystem() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[var(--color-border)]">
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Token</th>
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Desktop</th>
-                  <th className="py-2 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Mobile</th>
-                  <th className="py-2 font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Muestra (desktop)</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Token</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Desktop</th>
+                  <th className="py-2 pr-4 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Mobile</th>
+                  <th className="py-2 font-body text-[var(--text-xs)] text-[var(--color-muted)] uppercase">Muestra (desktop)</th>
                 </tr>
               </thead>
               <tbody>
                 {textSizes.map((size) => (
                   <tr key={size.token} className="border-b border-[var(--color-border)]">
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] text-[var(--color-muted)] whitespace-nowrap">{size.token}</td>
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] font-semibold text-[var(--color-ink)] whitespace-nowrap">{size.desktop}px</td>
-                    <td className="py-3 pr-4 font-['Helvetica_Roman',sans-serif] text-[var(--text-sm)] font-semibold text-[var(--color-ink)] whitespace-nowrap">{size.mobile}px</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] text-[var(--color-muted)] whitespace-nowrap">{size.token}</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] font-semibold text-[var(--color-ink)] whitespace-nowrap">{size.desktop}px</td>
+                    <td className="py-3 pr-4 font-body text-[var(--text-sm)] font-semibold text-[var(--color-ink)] whitespace-nowrap">{size.mobile}px</td>
                     <td className="py-3">
                       <span
-                        className="font-['Unbounded',sans-serif] font-medium text-[var(--color-ink)] truncate"
+                        className="font-body font-medium text-[var(--color-ink)] truncate"
                         style={{ fontSize: `${size.desktop}px` }}
                       >
                         AdoptApp
@@ -148,14 +148,14 @@ export function DesignSystem() {
           </h2>
           <p
             className="text-[var(--color-ink)] mb-2"
-            style={{ fontFamily: "Helvetica Roman", fontWeight: 400, fontSize: "16px", letterSpacing: "-0.02em" }}
+            style={{ fontFamily: "Satoshi", fontWeight: 400, fontSize: "16px", letterSpacing: "-0.02em" }}
           >
             Helvetica Neue Regular · 16px (desktop) · letter-spacing -2% — este es el texto de cuerpo
             que se usa en párrafos, labels e inputs en toda la app.
           </p>
           <p
             className="text-[var(--color-muted)]"
-            style={{ fontFamily: "Helvetica Roman", fontWeight: 400, fontSize: "14px", letterSpacing: "-0.02em" }}
+            style={{ fontFamily: "Satoshi", fontWeight: 400, fontSize: "14px", letterSpacing: "-0.02em" }}
           >
             Helvetica Neue Regular · 14px (mobile) · letter-spacing -2% — mismo estilo, tamaño reducido para pantallas chicas.
           </p>
@@ -168,15 +168,15 @@ export function DesignSystem() {
           </h2>
           <div className="flex flex-wrap gap-6 items-end">
             <div className="w-32 h-32 rounded-[var(--radius)] bg-[var(--color-primary)] flex items-center justify-center">
-              <span className="font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-white">6px</span>
+              <span className="font-body text-[var(--text-xs)] text-white">6px</span>
             </div>
             <div className="w-32 h-12 rounded-[var(--radius)] bg-[var(--color-surface-soft)] flex items-center justify-center">
-              <span className="font-['Helvetica_Roman',sans-serif] text-[var(--text-xs)] text-[var(--color-ink)]">Tarjeta</span>
+              <span className="font-body text-[var(--text-xs)] text-[var(--color-ink)]">Tarjeta</span>
             </div>
-            <button className="px-8 py-3 rounded-[var(--radius)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] transition-colors font-['Unbounded',sans-serif] font-medium text-white text-[var(--text-base)]">
+            <button className="px-8 py-3 rounded-[var(--radius)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] transition-colors font-body font-medium text-white text-[var(--text-base)]">
               Botón acento
             </button>
-            <button className="px-8 py-3 rounded-[var(--radius)] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] transition-colors font-['Unbounded',sans-serif] font-medium text-white text-[var(--text-base)]">
+            <button className="px-8 py-3 rounded-[var(--radius)] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] transition-colors font-body font-medium text-white text-[var(--text-base)]">
               Botón primario
             </button>
           </div>

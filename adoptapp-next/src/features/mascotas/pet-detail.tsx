@@ -32,7 +32,7 @@ export function PetDetail() {
         {/* Back Button */}
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-[#4074d4] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold hover:gap-3 transition-all mb-8"
+          className="flex items-center gap-2 text-[#4074d4] font-body tracking-[-0.02em] font-semibold hover:gap-3 transition-all mb-8"
         >
           <ArrowLeft className="w-5 h-5" />
           Volver
@@ -72,7 +72,7 @@ export function PetDetail() {
                 </h1>
                 <div className="flex items-center gap-2 text-[#666]">
                   <MapPin className="w-4 h-4" />
-                  <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em]">La Laguna, México</span>
+                  <span className="font-body tracking-[-0.02em]">La Laguna, México</span>
                 </div>
               </div>
               <div className="flex gap-3">
@@ -90,9 +90,9 @@ export function PetDetail() {
               <div className="bg-[#f9fcf3] rounded-[20px] p-4">
                 <div className="flex items-center gap-3 mb-2">
                   <Calendar className="w-5 h-5 text-[#4074d4]" />
-                  <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Edad</span>
+                  <span className="font-body tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Edad</span>
                 </div>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[20px] text-[#1e1e1e]">
+                <p className="font-body tracking-[-0.02em] text-[20px] text-[#1e1e1e]">
                   {pet.age} {pet.age === 1 ? 'año' : 'años'}
                 </p>
               </div>
@@ -100,9 +100,9 @@ export function PetDetail() {
               <div className="bg-[#e6faff] rounded-[20px] p-4">
                 <div className="flex items-center gap-3 mb-2">
                   <Ruler className="w-5 h-5 text-[#4074d4]" />
-                  <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Tamaño</span>
+                  <span className="font-body tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Tamaño</span>
                 </div>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[20px] text-[#1e1e1e] capitalize">
+                <p className="font-body tracking-[-0.02em] text-[20px] text-[#1e1e1e] capitalize">
                   {pet.size}
                 </p>
               </div>
@@ -110,18 +110,18 @@ export function PetDetail() {
               <div className="bg-[#fff5f0] rounded-[20px] p-4">
                 <div className="flex items-center gap-3 mb-2">
                   <Users className="w-5 h-5 text-[#4074d4]" />
-                  <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Género</span>
+                  <span className="font-body tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Género</span>
                 </div>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[20px] text-[#1e1e1e] capitalize">
+                <p className="font-body tracking-[-0.02em] text-[20px] text-[#1e1e1e] capitalize">
                   {pet.gender}
                 </p>
               </div>
 
               <div className="bg-[#f0fdfd] rounded-[20px] p-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Raza</span>
+                  <span className="font-body tracking-[-0.02em] font-bold text-[16px] text-[#1e1e1e]">Raza</span>
                 </div>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[20px] text-[#1e1e1e]">
+                <p className="font-body tracking-[-0.02em] text-[20px] text-[#1e1e1e]">
                   {pet.breed}
                 </p>
               </div>
@@ -136,7 +136,7 @@ export function PetDetail() {
                 {pet.personality.map((trait) => (
                   <span
                     key={trait}
-                    className="bg-[#ebe8d6] px-4 py-2 rounded-full font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold text-[14px] text-[#1e1e1e]"
+                    className="bg-[#ebe8d6] px-4 py-2 rounded-full font-body tracking-[-0.02em] font-semibold text-[14px] text-[#1e1e1e]"
                   >
                     {trait}
                   </span>
@@ -149,7 +149,7 @@ export function PetDetail() {
               <h3 className="font-heading font-semibold text-[20px] text-[#1e1e1e] mb-4">
                 Sobre {pet.name}
               </h3>
-              <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[18px] text-[#1e1e1e] leading-relaxed">
+              <p className="font-body tracking-[-0.02em] text-[18px] text-[#1e1e1e] leading-relaxed">
                 {pet.description}
               </p>
             </div>
@@ -160,7 +160,7 @@ export function PetDetail() {
                 <h4 className="font-heading font-semibold text-[18px] text-[#1e1e1e] mb-2">
                   Estado de salud
                 </h4>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[16px] text-[#1e1e1e]">
+                <p className="font-body tracking-[-0.02em] text-[16px] text-[#1e1e1e]">
                   {pet.healthStatus}
                 </p>
               </div>
@@ -168,7 +168,7 @@ export function PetDetail() {
                 <h4 className="font-heading font-semibold text-[18px] text-[#1e1e1e] mb-2">
                   Temperamento
                 </h4>
-                <p className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[16px] text-[#1e1e1e]">
+                <p className="font-body tracking-[-0.02em] text-[16px] text-[#1e1e1e]">
                   {pet.temperament}
                 </p>
               </div>
@@ -180,20 +180,20 @@ export function PetDetail() {
             <div className="flex gap-3 mt-4">
               <Link
                 href="/requisitos"
-                className="flex-1 text-center text-[#4074d4] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold hover:underline"
+                className="flex-1 text-center text-[#4074d4] font-body tracking-[-0.02em] font-semibold hover:underline"
               >
                 Ver requisitos
               </Link>
               <span className="text-[#666]">|</span>
               <Link
                 href="/actividades"
-                className="flex-1 text-center text-[#4074d4] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] font-semibold hover:underline"
+                className="flex-1 text-center text-[#4074d4] font-body tracking-[-0.02em] font-semibold hover:underline"
               >
                 Proceso de adopción
               </Link>
             </div>
 
-            <p className="text-center mt-4 font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[14px] text-[#666]">
+            <p className="text-center mt-4 font-body tracking-[-0.02em] text-[14px] text-[#666]">
               Al adoptar, te comprometes a brindar amor y cuidados de por vida
             </p>
           </div>

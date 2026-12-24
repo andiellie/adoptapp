@@ -1,21 +1,61 @@
 "use client";
 
 import { useState } from "react";
-import { Zap, ChevronDown, ChevronUp } from "lucide-react";
-const imgPerro1 = "/assets/2fc3c1efa4e539863af4bd12082661f70c271920.webp";
-const CatSilhouette = "/assets/cat-silhouette.svg";
+import { ChevronDown, Mars, SlidersHorizontal, Venus } from "lucide-react";
+import type { Pet } from "@/features/mascotas/data";
+
+const iconoPerro = "/assets/2fc3c1efa4e539863af4bd12082661f70c271920.webp";
+const iconoGato = "/assets/cat-silhouette.svg";
 
 export interface FilterState {
-  personality: string | null;
-  size: string | null;
-  sociability: number | null;
-  distance: string | null;
-  energyLevel: number | null;
-  ageCategory: string | null;
-  breeds: string[];
-  gender: string | null;
+  gender: Pet["gender"] | null;
+  ageCategory: Pet["ageCategory"] | null;
+  size: "chico" | "mediano" | "grande" | null;
   temperaments: string[];
 }
+
+export const sinFiltros: FilterState = { gender: null, ageCategory: null, size: null, temperaments: [] };
+
+// La raíz cubre masculino y femenino: "cariñoso" y "cariñosa".
+const temperamentos = [
+  { texto: "Sociable", raiz: "sociable" },
+  { texto: "Juguetón", raiz: "juguet" },
+  { texto: "Tranquilo", raiz: "tranquil" },
+  { texto: "Serio", raiz: "seri" },
+  { texto: "Cariñoso", raiz: "cariños" },
+];
+
+export function cumpleFiltros(pet: Pet, filtros: FilterState) {
+  const rasgos = [pet.personalityType, pet.temperament, ...pet.personality].join(" ").toLowerCase();
+  // El tamaño "mini" entra en "chico".
+  const talla = pet.size === "mini" ? "chico" : pet.size;
+  return (
+    (!filtros.gender || pet.gender === filtros.gender) &&
+    (!filtros.ageCategory || pet.ageCategory === filtros.ageCategory) &&
+    (!filtros.size || talla === filtros.size) &&
+    (filtros.temperaments.length === 0 || filtros.temperaments.some((raiz) => rasgos.includes(raiz)))
+  );
+}
+
+const generos = [
+  { valor: "macho", Icono: Mars, texto: "Macho" },
+  { valor: "hembra", Icono: Venus, texto: "Hembra" },
+] as const;
+
+const edades = [
+  { valor: "cachorro", texto: "Cachorro" },
+  { valor: "adulto", texto: "Adulto" },
+  { valor: "senior", texto: "Anciano" },
+] as const;
+
+const tallas = [
+  { valor: "chico", texto: "Chico", clase: "h-5" },
+  { valor: "mediano", texto: "Mediano", clase: "h-7" },
+  { valor: "grande", texto: "Grande", clase: "h-9" },
+] as const;
+
+const titulo = "mb-4 text-center font-heading text-[18px] font-semibold text-[#191919]";
+const foco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191919]";
 
 interface FilterBarProps {
   filters: FilterState;
@@ -23,419 +63,127 @@ interface FilterBarProps {
   selectedSpecies: "perro" | "gato";
 }
 
-const temperamentOptions = [
-  "Sociable",
-  "Juguetón",
-  "Tranquilo",
-  "Serio",
-  "Cariñoso",
-  "Activo",
-  "Tímido",
-  "Protector",
-  "Independiente",
-  "Curioso",
-  "Leal",
-  "Dócil",
-  "Aventurero",
-  "Enérgico",
-  "Amigable",
-  "Inteligente",
-  "Obediente",
-  "Afectuoso",
-  "Valiente",
-  "Gentil",
-];
-
-const dogBreeds = [
-  "Golden Retriever",
-  "Labrador Retriever",
-  "Pomeranian",
-  "Chihuahua",
-  "Rottweiler",
-  "Poodle",
-  "Saint Bernard",
-  "Beagle",
-  "Yorkshire Terrier",
-  "Pastor Alemán",
-  "Bulldog Francés",
-  "Husky Siberiano",
-  "Dachshund",
-  "Shih Tzu",
-  "Boxer",
-  "Border Collie",
-  "Schnauzer",
-  "Cocker Spaniel",
-  "Dálmata",
-  "Criollo",
-  "Raza Criolla",
-  "Corgi",
-  "Doberman",
-  "Bulldog Inglés",
-  "Pitbull",
-  "Pug",
-  "Mastín",
-  "Gran Danés",
-  "Akita",
-  "Samoyedo",
-  "Chow Chow",
-];
-
-const catBreeds = [
-  "Siamese",
-  "Azul Ruso",
-  "Persa",
-  "Maine Coon",
-  "Ragdoll",
-  "Bengalí",
-  "Británico de Pelo Corto",
-  "Bombay",
-  "Scottish Fold",
-  "Tuxedo",
-  "Sphynx",
-  "Tortoiseshell",
-  "Tabby",
-  "Abisinio",
-  "Birmano",
-  "Angora Turco",
-  "Exótico de Pelo Corto",
-  "Oriental",
-  "Devon Rex",
-  "Cornish Rex",
-  "Criollo",
-  "Raza Criolla",
-  "Gato Naranja",
-  "Gato Calico",
-  "Gato Blanco y Negro",
-];
-
 export function FilterBar({ filters, onFilterChange, selectedSpecies }: FilterBarProps) {
-  const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [abierto, setAbierto] = useState(false);
+  const activos =
+    [filters.gender, filters.ageCategory, filters.size].filter(Boolean).length + filters.temperaments.length;
 
-  const updateFilter = (key: keyof FilterState, value: FilterState[keyof FilterState]) => {
-    onFilterChange({ ...filters, [key]: value });
-  };
+  // Volver a tocar una opción activa la quita.
+  const alternar = <K extends "gender" | "ageCategory" | "size">(clave: K, valor: FilterState[K]) =>
+    onFilterChange({ ...filters, [clave]: filters[clave] === valor ? null : valor });
 
-  const toggleTemperament = (temperament: string) => {
-    const newTemperaments = filters.temperaments.includes(temperament)
-      ? filters.temperaments.filter(t => t !== temperament)
-      : [...filters.temperaments, temperament];
-    updateFilter("temperaments", newTemperaments);
-  };
+  const alternarTemperamento = (raiz: string) =>
+    onFilterChange({
+      ...filters,
+      temperaments: filters.temperaments.includes(raiz)
+        ? filters.temperaments.filter((t) => t !== raiz)
+        : [...filters.temperaments, raiz],
+    });
 
-  const toggleBreed = (breed: string) => {
-    const newBreeds = filters.breeds.includes(breed)
-      ? filters.breeds.filter(b => b !== breed)
-      : [...filters.breeds, breed];
-    updateFilter("breeds", newBreeds);
-  };
-
-  const activeFiltersCount = [
-    filters.gender,
-    filters.ageCategory,
-    filters.size,
-    filters.energyLevel,
-    filters.distance,
-    filters.temperaments.length > 0,
-    filters.breeds.length > 0,
-  ].filter(Boolean).length;
+  const icono = selectedSpecies === "perro" ? iconoPerro : iconoGato;
 
   return (
-    <div className="bg-gradient-to-r from-[#f8f8f8] to-[#ebebeb] border-b border-[#ddd] shadow-md">
-      {/* Barra Principal de Filtros */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 sm:py-4">
-        <div className="flex flex-col gap-3 sm:gap-4">
-          {/* Primera fila - Título y Limpiar */}
-          <div className="flex items-center justify-between">
-            <h3 className="font-heading font-normal text-[18px] sm:text-[20px] text-[#1e1e1e]">
-              Filtros {activeFiltersCount > 0 && `(${activeFiltersCount})`}
-            </h3>
-            {/* Botón Limpiar */}
-            {activeFiltersCount > 0 && (
-              <button
-                onClick={() =>
-                  onFilterChange({
-                    personality: null,
-                    size: null,
-                    sociability: null,
-                    distance: null,
-                    energyLevel: null,
-                    ageCategory: null,
-                    breeds: [],
-                    gender: null,
-                    temperaments: [],
-                  })
-                }
-                className="bg-[#c8566e] text-white px-4 sm:px-5 py-1.5 sm:py-2 rounded-[12px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[11px] sm:text-[13px] hover:bg-[#b04558] transition-colors whitespace-nowrap"
-              >
-                Limpiar Todo
-              </button>
-            )}
-          </div>
-
-          {/* Segunda fila - Filtros principales */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 lg:gap-6">
-            {/* Género */}
-            <div className="flex items-center gap-2">
-              <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[12px] sm:text-[14px] text-[#666] whitespace-nowrap">Género:</span>
-              <div className="flex gap-2 sm:gap-3">
-                <button
-                  onClick={() => updateFilter("gender", filters.gender === "macho" ? null : "macho")}
-                  className={`w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center text-[18px] sm:text-[20px] transition-all border-2 ${
-                    filters.gender === "macho" 
-                      ? "bg-[#4074d4] border-[#4074d4] scale-110 shadow-lg" 
-                      : "bg-white border-[#ddd] opacity-50 hover:opacity-80 hover:border-[#4074d4]"
-                  }`}
-                >
-                  <span className={filters.gender === "macho" ? "text-white" : "text-[#4074d4]"}>♂</span>
-                </button>
-                <button
-                  onClick={() => updateFilter("gender", filters.gender === "hembra" ? null : "hembra")}
-                  className={`w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center text-[18px] sm:text-[20px] transition-all border-2 ${
-                    filters.gender === "hembra" 
-                      ? "bg-[#c8566e] border-[#c8566e] scale-110 shadow-lg" 
-                      : "bg-white border-[#ddd] opacity-50 hover:opacity-80 hover:border-[#c8566e]"
-                  }`}
-                >
-                  <span className={filters.gender === "hembra" ? "text-white" : "text-[#c8566e]"}>♀</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Edad */}
-            <div className="flex items-center gap-2">
-              <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[12px] sm:text-[14px] text-[#666] whitespace-nowrap">Edad:</span>
-              <div className="flex gap-1.5 sm:gap-2">
-                {["cachorro", "adulto", "senior"].map((age) => (
-                  <button
-                    key={age}
-                    onClick={() => updateFilter("ageCategory", filters.ageCategory === age ? null : age)}
-                    className={`px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-[15px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[11px] sm:text-[13px] transition-all whitespace-nowrap ${
-                      filters.ageCategory === age
-                        ? "bg-[#4074d4] text-white scale-105"
-                        : "bg-white text-[#666] hover:bg-[#e8e8e8]"
-                    }`}
-                  >
-                    {age === "cachorro" ? "🐾 Cachorro" : age === "adulto" ? "🐕 Adulto" : "👴 Senior"}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Tamaño */}
-            <div className="flex items-center gap-2">
-              <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[12px] sm:text-[14px] text-[#666] whitespace-nowrap">Tamaño:</span>
-              <div className="flex items-end gap-1.5 sm:gap-2">
-                {selectedSpecies === "perro" ? (
-                  // Iconos de perro para tamaño
-                  [
-                    { value: "mini", size: 18 },
-                    { value: "chico", size: 24 },
-                    { value: "mediano", size: 30 },
-                    { value: "grande", size: 36 },
-                  ].map(({ value, size }) => (
-                    <button
-                      key={value}
-                      onClick={() => updateFilter("size", filters.size === value ? null : value)}
-                      className={`transition-all ${
-                        filters.size === value
-                          ? "scale-110 opacity-100"
-                          : "opacity-40 hover:opacity-70"
-                      }`}
-                    >
-                      <img
-                        src={imgPerro1}
-                        alt={value}
-                        style={{ width: size * 0.85, height: size * 0.85 }}
-                        className="object-contain sm:w-auto sm:h-auto"
-                      />
-                    </button>
-                  ))
-                ) : (
-                  // SVG de gato para tamaño
-                  [
-                    { value: "mini", size: 15 },
-                    { value: "chico", size: 20 },
-                    { value: "mediano", size: 26 },
-                    { value: "grande", size: 32 },
-                  ].map(({ value, size }) => (
-                    <button
-                      key={value}
-                      onClick={() => updateFilter("size", filters.size === value ? null : value)}
-                      className={`transition-all ${
-                        filters.size === value
-                          ? "scale-110 opacity-100"
-                          : "opacity-40 hover:opacity-70"
-                      }`}
-                    >
-                      <img
-                        src={CatSilhouette}
-                        alt={value}
-                        style={{ width: size * 0.85, height: size * 0.85 }}
-                        className="object-contain sm:w-auto sm:h-auto"
-                      />
-                    </button>
-                  ))
-                )}
-              </div>
-            </div>
-
-            {/* Energía */}
-            <div className="flex items-center gap-2">
-              <span className="font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[12px] sm:text-[14px] text-[#666] whitespace-nowrap">Energía:</span>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                {[1, 2, 3].map((level) => (
-                  <button
-                    key={level}
-                    onClick={() => updateFilter("energyLevel", filters.energyLevel === level ? null : level)}
-                    className={`transition-all ${
-                      filters.energyLevel !== null && level <= filters.energyLevel
-                        ? "scale-110 opacity-100"
-                        : "opacity-30 hover:opacity-60"
-                    }`}
-                  >
-                    <Zap
-                      className="w-5 h-5 sm:w-7 sm:h-7"
-                      style={{
-                        fill: filters.energyLevel !== null && level <= filters.energyLevel ? "#ffd700" : "none",
-                        color: filters.energyLevel !== null && level <= filters.energyLevel ? "#ffd700" : "#666",
-                      }}
-                      strokeWidth={2.5}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Botón Distancia */}
-            <button
-              onClick={() => setExpandedSection(expandedSection === "distancia" ? null : "distancia")}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[12px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[11px] sm:text-[13px] transition-all whitespace-nowrap ${
-                filters.distance
-                  ? "bg-[#4074d4] text-white"
-                  : "bg-white text-[#666] hover:bg-[#e8e8e8]"
-              }`}
-            >
-              📍 Distancia {filters.distance && `(${filters.distance === "3" ? "3km" : filters.distance === "10" ? "10km" : "+10km"})`}
-              {expandedSection === "distancia" ? <ChevronUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-            </button>
-
-            {/* Botón Temperamento */}
-            <button
-              onClick={() => setExpandedSection(expandedSection === "temperamento" ? null : "temperamento")}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[12px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[11px] sm:text-[13px] transition-all whitespace-nowrap ${
-                filters.temperaments.length > 0
-                  ? "bg-[#c8566e] text-white"
-                  : "bg-white text-[#666] hover:bg-[#e8e8e8]"
-              }`}
-            >
-              Temperamento {filters.temperaments.length > 0 && `(${filters.temperaments.length})`}
-              {expandedSection === "temperamento" ? <ChevronUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-            </button>
-
-            {/* Botón Raza */}
-            <button
-              onClick={() => setExpandedSection(expandedSection === "raza" ? null : "raza")}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[12px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[11px] sm:text-[13px] transition-all whitespace-nowrap ${
-                filters.breeds.length > 0
-                  ? "bg-[#4074d4] text-white"
-                  : "bg-white text-[#666] hover:bg-[#e8e8e8]"
-              }`}
-            >
-              Raza {filters.breeds.length > 0 && `(${filters.breeds.length})`}
-              {expandedSection === "raza" ? <ChevronUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-            </button>
-          </div>
-        </div>
+    <aside aria-label="Filtros" className="rounded-[6px] bg-[#dedede] font-body text-[#191919] lg:sticky lg:top-[110px] lg:max-h-[calc(100svh-130px)] lg:w-[260px] lg:overflow-y-auto">
+      <div className="flex min-h-[52px] items-center justify-between gap-3 px-5 lg:hidden">
+        <button
+          type="button"
+          aria-expanded={abierto}
+          aria-controls="panel-filtros"
+          onClick={() => setAbierto(!abierto)}
+          className={`flex min-h-[44px] flex-1 items-center gap-2 rounded-[6px] text-left font-heading text-[18px] font-semibold ${foco}`}
+        >
+          <SlidersHorizontal aria-hidden="true" className="h-5 w-5" />
+          Filtros{activos > 0 && ` (${activos})`}
+          <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform ${abierto ? "rotate-180" : ""}`} />
+        </button>
       </div>
 
-      {/* Panel Expandible de Distancia */}
-      {expandedSection === "distancia" && (
-        <div className="bg-white border-t border-[#ddd] animate-in slide-in-from-top-2 duration-200">
-          <div className="max-w-[1400px] mx-auto px-6 py-4">
-            <div className="flex flex-wrap gap-2">
-              {[
-                { value: "3", label: "📍 Hasta 3km", desc: "Muy cerca" },
-                { value: "10", label: "📍 Hasta 10km", desc: "Cerca" },
-                { value: "20", label: "📍 Más de 10km", desc: "Lejos" },
-              ].map(({ value, label, desc }) => (
-                <button
-                  key={value}
-                  onClick={() => updateFilter("distance", filters.distance === value ? null : value)}
-                  className={`px-4 py-2 rounded-[20px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] transition-all ${
-                    filters.distance === value
-                      ? "bg-[#4074d4] text-white scale-105"
-                      : "bg-[#f5f5f5] text-[#1e1e1e] hover:bg-[#ebebeb]"
-                  }`}
-                >
-                  <div className="flex flex-col">
-                    <span>{label}</span>
-                    <span className="text-[10px] opacity-70">{desc}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
+      <div id="panel-filtros" className={`${abierto ? "flex" : "hidden"} flex-col items-center gap-8 px-4 py-6 lg:flex`}>
+        <div role="group" aria-labelledby="filtro-genero">
+          <p id="filtro-genero" className={titulo}>Género</p>
+          <div className="flex justify-center gap-6">
+            {generos.map(({ valor, Icono, texto }) => (
+              <button
+                key={valor}
+                type="button"
+                aria-label={texto}
+                title={texto}
+                aria-pressed={filters.gender === valor}
+                onClick={() => alternar("gender", valor)}
+                className={`flex h-[60px] w-[60px] items-center justify-center rounded-full transition-colors ${foco} ${filters.gender === valor ? "bg-[#191919] text-white" : "hover:bg-white/60"}`}
+              >
+                <Icono aria-hidden="true" className="h-11 w-11" />
+              </button>
+            ))}
           </div>
         </div>
-      )}
 
-      {/* Panel Expandible de Temperamento */}
-      {expandedSection === "temperamento" && (
-        <div className="bg-white border-t border-[#ddd] animate-in slide-in-from-top-2 duration-200">
-          <div className="max-w-[1400px] mx-auto px-6 py-4">
-            <div className="flex flex-wrap gap-2">
-              {temperamentOptions.map((temp) => (
-                <button
-                  key={temp}
-                  onClick={() => toggleTemperament(temp)}
-                  className={`px-4 py-2 rounded-[20px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] transition-all ${
-                    filters.temperaments.includes(temp)
-                      ? "bg-[#c8566e] text-white scale-105"
-                      : "bg-[#f5f5f5] text-[#1e1e1e] hover:bg-[#ebebeb]"
-                  }`}
-                >
-                  {temp}
-                </button>
-              ))}            </div>
+        <div role="group" aria-labelledby="filtro-edad">
+          <p id="filtro-edad" className={titulo}>Edad</p>
+          <div className="relative flex flex-col">
+            {/* Riel vertical; la perilla marca la edad elegida */}
+            <span aria-hidden="true" className="absolute bottom-[22px] left-[11px] top-[22px] w-[5px] rounded-full bg-white" />
+            {edades.map(({ valor, texto }) => (
+              <button
+                key={valor}
+                type="button"
+                aria-pressed={filters.ageCategory === valor}
+                onClick={() => alternar("ageCategory", valor)}
+                className={`relative flex min-h-[52px] items-center gap-5 rounded-[6px] pr-3 text-left text-[16px] ${foco} ${filters.ageCategory === valor ? "font-bold" : ""}`}
+              >
+                <span aria-hidden="true" className={`h-[27px] w-[27px] shrink-0 rounded-full transition-colors ${filters.ageCategory === valor ? "border-[6px] border-white bg-[#191919] shadow" : ""}`} />
+                {texto}
+              </button>
+            ))}
           </div>
         </div>
-      )}
 
-      {/* Panel Expandible de Raza */}
-      {expandedSection === "raza" && (
-        <div className="bg-white border-t border-[#ddd] animate-in slide-in-from-top-2 duration-200">
-          <div className="max-w-[1400px] mx-auto px-6 py-4 max-h-[250px] overflow-y-auto">
-            <div className="flex flex-wrap gap-2">
-              {selectedSpecies === "perro"
-                ? dogBreeds.map((breed) => (
-                    <button
-                      key={breed}
-                      onClick={() => toggleBreed(breed)}
-                      className={`px-4 py-2 rounded-[20px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] transition-all ${
-                        filters.breeds.includes(breed)
-                          ? "bg-[#4074d4] text-white scale-105"
-                          : "bg-[#f5f5f5] text-[#1e1e1e] hover:bg-[#ebebeb]"
-                      }`}
-                    >
-                      {breed}
-                    </button>
-                  ))
-                : catBreeds.map((breed) => (
-                    <button
-                      key={breed}
-                      onClick={() => toggleBreed(breed)}
-                      className={`px-4 py-2 rounded-[20px] font-['Helvetica_Roman',sans-serif] tracking-[-0.02em] text-[13px] transition-all ${
-                        filters.breeds.includes(breed)
-                          ? "bg-[#4074d4] text-white scale-105"
-                          : "bg-[#f5f5f5] text-[#1e1e1e] hover:bg-[#ebebeb]"
-                      }`}
-                    >
-                      {breed}
-                    </button>
-                  ))}
-            </div>
+        <div role="group" aria-labelledby="filtro-talla">
+          <p id="filtro-talla" className={titulo}>Tamaño</p>
+          <div className="flex items-end justify-center gap-2">
+            {tallas.map(({ valor, texto, clase }) => (
+              <button
+                key={valor}
+                type="button"
+                aria-label={texto}
+                title={texto}
+                aria-pressed={filters.size === valor}
+                onClick={() => alternar("size", valor)}
+                className={`flex h-[60px] w-[68px] items-end justify-center rounded-[6px] pb-2 transition-colors ${foco} ${filters.size === valor ? "bg-white shadow" : "hover:bg-white/60"}`}
+              >
+                <img src={icono} alt="" className={`w-auto max-w-full object-contain brightness-0 ${clase}`} />
+              </button>
+            ))}
           </div>
         </div>
-      )}
-    </div>
+
+        <div role="group" aria-labelledby="filtro-temperamento">
+          <p id="filtro-temperamento" className={titulo}>Temperamento</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {temperamentos.map(({ texto, raiz }) => (
+              <button
+                key={raiz}
+                type="button"
+                aria-pressed={filters.temperaments.includes(raiz)}
+                onClick={() => alternarTemperamento(raiz)}
+                className={`min-h-[36px] rounded-full px-4 text-[14px] transition-colors ${foco} ${filters.temperaments.includes(raiz) ? "bg-[#191919] text-white" : "bg-white hover:bg-[#f2f2f2]"}`}
+              >
+                {texto.toLowerCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {activos > 0 && (
+          <button
+            type="button"
+            onClick={() => onFilterChange(sinFiltros)}
+            className={`min-h-[44px] rounded-[6px] text-[14px] underline underline-offset-4 ${foco}`}
+          >
+            Limpiar filtros
+          </button>
+        )}
+      </div>
+    </aside>
   );
 }

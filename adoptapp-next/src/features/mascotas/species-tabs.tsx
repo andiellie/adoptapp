@@ -12,12 +12,13 @@ export function SpeciesTabs({ selectedSpecies, onSelectSpecies }: SpeciesTabsPro
         {/* Tab Perros */}
         <button
           onClick={() => onSelectSpecies("perro")}
+          aria-pressed={selectedSpecies === "perro"}
           className={`
-            relative px-4 sm:px-6 lg:px-8 py-3 sm:py-4 font-['Unbounded',sans-serif] font-bold text-[16px] sm:text-[18px] lg:text-[20px]
+            relative px-4 sm:px-6 lg:px-8 py-3 sm:py-4 font-body font-bold text-[16px] sm:text-[18px] lg:text-[20px]
             transition-all duration-300 ease-out
             ${selectedSpecies === "perro" 
               ? 'text-[#c8566e]' 
-              : 'text-[#999] hover:text-[#666]'
+              : 'text-[#666] hover:text-[#191919]'
             }
           `}
         >
@@ -25,8 +26,7 @@ export function SpeciesTabs({ selectedSpecies, onSelectSpecies }: SpeciesTabsPro
             <span className={`text-[24px] sm:text-[26px] lg:text-[28px] transition-transform duration-300 ${selectedSpecies === "perro" ? 'scale-110' : ''}`}>
               🐕
             </span>
-            <span className="hidden sm:inline">Perros</span>
-            <span className="sm:hidden">🐕</span>
+            <span>Perros</span>
           </div>
           
           {/* Línea indicadora inferior */}
@@ -38,12 +38,13 @@ export function SpeciesTabs({ selectedSpecies, onSelectSpecies }: SpeciesTabsPro
         {/* Tab Gatos */}
         <button
           onClick={() => onSelectSpecies("gato")}
+          aria-pressed={selectedSpecies === "gato"}
           className={`
-            relative px-4 sm:px-6 lg:px-8 py-3 sm:py-4 font-['Unbounded',sans-serif] font-bold text-[16px] sm:text-[18px] lg:text-[20px]
+            relative px-4 sm:px-6 lg:px-8 py-3 sm:py-4 font-body font-bold text-[16px] sm:text-[18px] lg:text-[20px]
             transition-all duration-300 ease-out
             ${selectedSpecies === "gato" 
               ? 'text-[#4074d4]' 
-              : 'text-[#999] hover:text-[#666]'
+              : 'text-[#666] hover:text-[#191919]'
             }
           `}
         >
@@ -51,8 +52,7 @@ export function SpeciesTabs({ selectedSpecies, onSelectSpecies }: SpeciesTabsPro
             <span className={`text-[24px] sm:text-[26px] lg:text-[28px] transition-transform duration-300 ${selectedSpecies === "gato" ? 'scale-110' : ''}`}>
               🐱
             </span>
-            <span className="hidden sm:inline">Gatos</span>
-            <span className="sm:hidden">🐱</span>
+            <span>Gatos</span>
           </div>
           
           {/* Línea indicadora inferior */}

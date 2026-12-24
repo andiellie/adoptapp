@@ -29,19 +29,37 @@ export function Navigation() {
     };
   }, [mobileMenuOpen]);
   
+  // En la landing se marca la sección que se está viendo.
+  const [seccion, setSeccion] = useState("");
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (isIntersecting) setSeccion(target.id);
+          else setSeccion((actual) => (actual === target.id ? "" : actual));
+        }
+      },
+      { rootMargin: "-40% 0px -59% 0px" },
+    );
+    document.querySelectorAll("#requisitos, #adopta").forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      setSeccion("");
+    };
+  }, [pathname]);
+
   const isActive = (path: string) => {
-    if (path === "/") {
-      return pathname === "/";
+    if (pathname === "/") {
+      return path === (seccion ? `/#${seccion}` : "/");
     }
-    return pathname.startsWith(path);
+    return path !== "/" && pathname.startsWith(path.replace("/#", "/"));
   };
 
+  // ADOPTA va después, como botón.
   const navItems = [
     { path: "/", label: "INICIO" },
-    { path: "/noticias", label: "NOTICIAS" },
-    { path: "/actividades", label: "ACTIVIDADES" },
-    { path: "/requisitos", label: "REQUISITOS" },
-    { path: "/contacto", label: "CONTACTO" }
+    { path: "/#requisitos", label: "REQUISITOS" }
   ];
 
   return (
@@ -65,9 +83,10 @@ export function Navigation() {
               <Link
                 key={item.path}
                 href={item.path}
+                aria-current={isActive(item.path) ? (seccion ? "location" : "page") : undefined}
                 className={`
                   relative px-4 py-2.5 rounded-[18px]
-                  font-['Unbounded',sans-serif] font-normal
+                  font-body font-normal
                   text-[14px] tracking-[0.3px]
                   transition-all duration-200
                   ${isActive(item.path) 
@@ -82,13 +101,13 @@ export function Navigation() {
             
             {/* CTA Button - Desktop */}
             <Link
-              href="/adopta"
+              href="/#adopta"
               className={`
                 ml-3 px-6 py-2.5 rounded-[25px]
-                font-['Unbounded',sans-serif] font-normal
+                font-body font-normal
                 text-[14px] tracking-[0.3px]
                 transition-all duration-300 flex items-center gap-2
-                ${isActive("/adopta")
+                ${isActive("/#adopta")
                   ? 'bg-gradient-to-r from-[#c8566e] to-[#d86880] text-white shadow-lg shadow-[#c8566e]/30 scale-105'
                   : 'bg-gradient-to-r from-[#c8566e] to-[#d86880] text-white hover:shadow-xl hover:shadow-[#c8566e]/40 hover:scale-105'
                 }
@@ -101,13 +120,14 @@ export function Navigation() {
 
           {/* Tablet Navigation - Visible only on large screens, hidden on xl */}
           <div className="hidden lg:flex xl:hidden items-center gap-1">
-            {navItems.slice(0, 3).map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
+                aria-current={isActive(item.path) ? (seccion ? "location" : "page") : undefined}
                 className={`
                   relative px-3 py-2 rounded-[18px]
-                  font-['Unbounded',sans-serif] font-normal
+                  font-body font-normal
                   text-[13px] tracking-[0.3px]
                   transition-all duration-200
                   ${isActive(item.path) 
@@ -122,13 +142,13 @@ export function Navigation() {
             
             {/* CTA Button - Tablet */}
             <Link
-              href="/adopta"
+              href="/#adopta"
               className={`
                 ml-2 px-5 py-2 rounded-[25px]
-                font-['Unbounded',sans-serif] font-normal
+                font-body font-normal
                 text-[13px] tracking-[0.3px]
                 transition-all duration-300 flex items-center gap-1.5
-                ${isActive("/adopta")
+                ${isActive("/#adopta")
                   ? 'bg-gradient-to-r from-[#c8566e] to-[#d86880] text-white shadow-lg shadow-[#c8566e]/30'
                   : 'bg-gradient-to-r from-[#c8566e] to-[#d86880] text-white hover:shadow-xl hover:shadow-[#c8566e]/40'
                 }
@@ -142,7 +162,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-[15px] hover:bg-[#ebe8d6] transition-colors"
+            className="lg:hidden p-2 rounded-[15px] hover:bg-[#f2f2f2] transition-colors"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (
@@ -165,7 +185,7 @@ export function Navigation() {
       {/* Mobile Menu */}
       <div 
         className={`
-          lg:hidden fixed left-0 right-0 top-[70px] sm:top-[80px] bg-white border-t border-[#ebe8d6] 
+          lg:hidden fixed left-0 right-0 top-[70px] sm:top-[80px] bg-white border-t border-[#e8e8e8] 
           shadow-[0_10px_40px_rgba(0,0,0,0.1)]
           max-h-[calc(100vh-70px)] sm:max-h-[calc(100vh-80px)] overflow-y-auto
           transition-all duration-300 ease-in-out
@@ -180,10 +200,11 @@ export function Navigation() {
             <Link
               key={item.path}
               href={item.path}
+              aria-current={isActive(item.path) ? (seccion ? "location" : "page") : undefined}
               onClick={() => setMobileMenuOpen(false)}
               className={`
                 block px-5 sm:px-6 py-3.5 sm:py-4 rounded-[20px]
-                font-['Unbounded',sans-serif] font-normal
+                font-body font-normal
                 text-[15px] sm:text-[16px] tracking-[0.3px]
                 transition-all duration-200
                 ${isActive(item.path) 
@@ -197,14 +218,14 @@ export function Navigation() {
           ))}
           
           <Link
-            href="/adopta"
+            href="/#adopta"
             onClick={() => setMobileMenuOpen(false)}
             className={`
               block px-5 sm:px-6 py-3.5 sm:py-4 rounded-[20px]
-              font-['Unbounded',sans-serif] font-normal
+              font-body font-normal
               text-[15px] sm:text-[16px] tracking-[0.3px]
               transition-all duration-300 flex items-center justify-center gap-2
-              ${isActive("/adopta")
+              ${isActive("/#adopta")
                 ? 'bg-gradient-to-r from-[#c8566e] to-[#d86880] text-white shadow-lg'
                 : 'bg-gradient-to-r from-[#c8566e] to-[#d86880] text-white hover:shadow-xl'
               }
