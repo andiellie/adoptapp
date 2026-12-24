@@ -327,7 +327,8 @@ const AnimatedList = ({
               measure();
               reveal(true);
             },
-            { rootMargin: '0px 0px -10% 0px' }
+            // Espera a ver casi toda la lista; el mínimo evita que una lista más alta que la pantalla nunca arranque.
+            { threshold: Math.min(0.8, (window.innerHeight * 0.6) / Math.max(1, root.offsetHeight)) }
           );
     if (!entered) {
       if (gate) gate.observe(root);

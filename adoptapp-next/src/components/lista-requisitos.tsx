@@ -40,7 +40,8 @@ export function ListaRequisitos() {
       showGradients={false}
       displayScrollbar={false}
       className="mx-auto"
-      style={{ "--al-frame-shadow": "none" }}
+      // Sin el contenedor gris que envuelve los elementos.
+      frame={false}
     />
   );
 }
